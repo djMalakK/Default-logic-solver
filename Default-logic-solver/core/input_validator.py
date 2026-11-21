@@ -3,7 +3,7 @@ from logical_evaluator import LogicalEvaluator
 
 
 
-# Validate a logical formula
+# Validate a logical formula 
 def validate_formula(text):
     # if we can parse a formula than we return true 
     try:
@@ -27,6 +27,9 @@ def has_contradiction(justifications):
 
 
 #validate a default rule
+#The prerequisite (P) we verify that it is a valid logical formula
+#The justifications Bi verify that each justification is a valid logical formula and that they are not contradictory to one another
+#The conclusion verify that it is a valid logical formula
 def validate_default(default_text):
 
     parts = default_text.split(":")

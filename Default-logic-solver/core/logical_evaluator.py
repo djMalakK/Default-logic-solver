@@ -33,7 +33,7 @@ class LogicalEvaluator:
 
 
 
-    #Evaluate a formula using one interpretation { p:true q:false }
+    #Evaluate a formula using one interpretation ex  { p:true q:false }
     def evaluate(self, formula, interpretation):
 
         
@@ -76,7 +76,7 @@ class LogicalEvaluator:
 
         atoms = []
 
-        # Collect all atoms from the formulas
+        #Collect all atoms from the formulas
         for formula in formulas:
             self.get_atoms(formula, atoms)
 
