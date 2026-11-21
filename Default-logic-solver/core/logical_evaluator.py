@@ -1,81 +1,117 @@
 
+from itertools import product
+
 from formula_representation import (
     Atom, Not, And, Or, Implies, Iff
 )
 
-from input_parser import parse_formula
+from input_parser import(
+    parse_formula
+)
+
 
 
 class LogicalEvaluator:
 
-    #Initialize the evaluator with known facts
-    def __init__(self, world):
-        self.world = world
 
-    # Evaluate a logical formula
-    def evaluate(self, formula):
+    #get all atoms used in a formula
+    def get_atoms(self, formula, atoms):
 
-        # Check an atomic formula for ex P i go to world and see if i find P on it 
         if isinstance(formula, Atom):
+            name = str(formula)
 
-            for fact in self.world:
-                if isinstance(fact, Atom):
-                    if str(fact) == str(formula):
-                        return True
-            # didnt find 
-            return False
+            if name not in atoms:
+                atoms.append(name)
 
-        # Evaluate negation si il trouve formule mais que on a non formule il vas renvoyer false 
+        elif isinstance(formula, Not):
+            self.get_atoms(formula.formula, atoms)
+
+        else:
+            self.get_atoms(formula.left, atoms)
+            self.get_atoms(formula.right, atoms)
+
+
+
+
+    #Evaluate a formula using one interpretation { p:true q:false }
+    def evaluate(self, formula, interpretation):
+
+        
+        if isinstance(formula, Atom): 
+            # on retir la valeur de verite de formula par example si formula = p alors interpretation["p"]
+            #renvoie true 
+            return interpretation[str(formula)]
+
         if isinstance(formula, Not):
-            return not self.evaluate(formula.formula)
+            return not self.evaluate(formula.formula, interpretation)
 
-        # Evaluate AND
         if isinstance(formula, And):
-            # evaluer la partie droite toute seule return true or false 
-            left = self.evaluate(formula.left)
-            # evaluer la partie gauche aussi toute seule et retourne sois vrai sois faux 
-            right = self.evaluate(formula.right)
-
+            left = self.evaluate(formula.left, interpretation)
+            right = self.evaluate(formula.right, interpretation)
             return left and right
 
-        # Evaluate OR
         if isinstance(formula, Or):
-            left = self.evaluate(formula.left)
-            right = self.evaluate(formula.right)
-
+            left = self.evaluate(formula.left, interpretation)
+            right = self.evaluate(formula.right, interpretation)
             return left or right
 
-        # Evaluate implication
         if isinstance(formula, Implies):
-            left = self.evaluate(formula.left)
-            right = self.evaluate(formula.right)
-
+            left = self.evaluate(formula.left, interpretation)
+            right = self.evaluate(formula.right, interpretation)
             return not left or right
 
-        # Evaluate equivalence
         if isinstance(formula, Iff):
-            left = self.evaluate(formula.left)
-            right = self.evaluate(formula.right)
-
+            left = self.evaluate(formula.left, interpretation)
+            right = self.evaluate(formula.right, interpretation)
             return left == right
 
         raise ValueError("Unknown formula type")
 
 
 
+
+    #check if a set of formulas is consistent
+    #we should find at least one interpretation true so we can say it is consistent
+    def is_consistent(self, formulas):
+
+        atoms = []
+
+        # Collect all atoms from the formulas
+        for formula in formulas:
+            self.get_atoms(formula, atoms)
+
+        #Generate all possible interpretations
+        interpretations = product([False, True], repeat=len(atoms))
+
+        #Test every interpretation
+        for values in interpretations:
+
+            interpretation = {}
+
+            for i in range(len(atoms)):
+                interpretation[atoms[i]] = values[i]
+
+            all_true = True
+
+            for formula in formulas:
+                if not self.evaluate(formula, interpretation):
+                    all_true = False
+                    break
+
+            if all_true:
+                return True
+
+        return False
+
+
+#test
+evaluator = LogicalEvaluator()
+
 world = [
-    parse_formula("P"),
-    parse_formula("Q") 
-]
+        parse_formula("P"),
+        parse_formula("P -> Q"),
+        parse_formula("~Q")
+    ]
 
-
-evaluator = LogicalEvaluator(world)
-
-
-print(evaluator.evaluate(parse_formula("P")))
-print(evaluator.evaluate(parse_formula("R")))
-print(evaluator.evaluate(parse_formula("P & Q")))
-print(evaluator.evaluate(parse_formula("P & R")))
-print(evaluator.evaluate(parse_formula("P | R")))
-print(evaluator.evaluate(parse_formula("P -> R")))
-print(evaluator.evaluate(parse_formula("P <-> Q")))
+result = evaluator.is_consistent(world)
+print("Is W consistent?", result)
