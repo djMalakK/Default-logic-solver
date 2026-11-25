@@ -1,7 +1,7 @@
 
 from core.input_parser import parse_formula
 from core.consequence_checker import ConsequenceChecker
-
+from core.explanation_generator import ExplanationGenerator
 
 
 extensions = [
@@ -33,3 +33,12 @@ for text in formulas:
     print("\nFormula:", text)
     print("Credulous:", checker.is_credulous(formula, extensions))
     print("Skeptical:", checker.is_skeptical(formula, extensions))
+
+
+generator = ExplanationGenerator()
+
+formula = parse_formula("CanFly(x)")
+
+print("\nExplanation:")
+print(generator.explain(formula, extensions))
+
