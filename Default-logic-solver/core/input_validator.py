@@ -32,15 +32,16 @@ def has_contradiction(justifications):
 #The conclusion verify that it is a valid logical formula
 def validate_default(default_text):
 
+     # it will devide it on 2 
     parts = default_text.split(":")
 
     if len(parts) != 2:
         return False
 
-    prerequisite = parts[0].strip()
+    prerequisite = parts[0].strip() 
 
     remaining = parts[1].split("/")
-
+    
     if len(remaining) != 2:
         return False
 
@@ -79,9 +80,3 @@ def validate_default(default_text):
 
     return True
 
-
-# Test the validator
-
-print(validate_default("P : Q, R / S"))
-print(validate_default("P : Q, ~Q / S"))
-print(validate_default("P : (Q & R), ~(Q & R) / S"))

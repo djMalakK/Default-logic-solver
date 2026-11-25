@@ -14,7 +14,7 @@ class Variable(Term):
 
 
 class Constant(Term):
-    # lina , malak ..
+
     def __init__(self, name):
         self.name = name
 

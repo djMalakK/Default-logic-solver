@@ -112,14 +112,3 @@ class LogicalEvaluator:
         return False
 
 
-#test
-evaluator = LogicalEvaluator()
-
-world = [
-        parse_formula("P"),
-        parse_formula("P -> Q"),
-        parse_formula("~Q")
-    ]
-
-result = evaluator.is_consistent(world)
-print("Is W consistent?", result)
