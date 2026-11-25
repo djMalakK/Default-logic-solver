@@ -2,24 +2,21 @@ from core.input_parser import parse_formula
 from core.default_theory import Default, DefaultTheory
 from core.extension_calculator import ExtensionCalculator
 
-
-
 world = [
-    parse_formula("T")
+    parse_formula("Bird(x)")
 ]
 
 
 d1 = Default(
-    parse_formula("T"),
-    [parse_formula("P")],
-    parse_formula("P")
+    parse_formula("Bird(x)"),
+    [parse_formula("Animal(x)")],
+    parse_formula("Animal(x)")
 )
 
-
 d2 = Default(
-    parse_formula("T"),
-    [parse_formula("~P")],
-    parse_formula("~P")
+    parse_formula("Animal(x)"),
+    [parse_formula("NeedsFood(x)")],
+    parse_formula("NeedsFood(x)")
 )
 
 
