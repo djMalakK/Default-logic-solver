@@ -1,5 +1,5 @@
 
-from formula_representation import Atom, Constant, Variable
+from .formula_representation import Atom, Constant, Variable
 
 
 
@@ -48,13 +48,3 @@ class DefaultTheory:
         return f"W = [{world}]\nD = [{defaults}]"
 
 
-#Test 
-
-bird = Atom("Bird", [Constant("tweety")])
-fly = Atom("Fly", [Variable("x")])
-
-default = Default(bird, [fly], fly)
-
-theory = DefaultTheory([bird], [default])
-
-print(theory)

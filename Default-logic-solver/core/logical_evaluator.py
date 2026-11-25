@@ -1,11 +1,11 @@
 
 from itertools import product
 
-from formula_representation import (
+from .formula_representation import (
     Atom, Not, And, Or, Implies, Iff
 )
 
-from input_parser import(
+from .input_parser import(
     parse_formula
 )
 
@@ -15,11 +15,15 @@ class LogicalEvaluator:
 
 
     #get all atoms used in a formula
+    # Recursively traverse the formula tree to collect all unique atom if
+    #  the formula is an Atom add it to the list if it isnt already there
+    # if it is a "Not" explore the formula inside it
+    #otherwise explore both the left and right parts of the formula 
     def get_atoms(self, formula, atoms):
 
         if isinstance(formula, Atom):
             name = str(formula)
-
+            #to avoid repetition 
             if name not in atoms:
                 atoms.append(name)
 
@@ -33,18 +37,22 @@ class LogicalEvaluator:
 
 
 
-    #Evaluate a formula using one interpretation ex  { p:true q:false }
+    #Evaluate a formula recursively using a given interpretation ex  { p:true q:false }
+    #each atom is evaluated using its truth value from the interpretation dictionary 
+    # For compound formula recursively evaluate their subformulas
+    #  and combine their truth values according to the logical operator.
     def evaluate(self, formula, interpretation):
 
         
         if isinstance(formula, Atom): 
-            # on retir la valeur de verite de formula par example si formula = p alors interpretation["p"]
+            # on retire la valeur de verite de formula par example si formula = p alors interpretation["p"]
             #renvoie true 
             return interpretation[str(formula)]
 
         if isinstance(formula, Not):
             return not self.evaluate(formula.formula, interpretation)
 
+          
         if isinstance(formula, And):
             left = self.evaluate(formula.left, interpretation)
             right = self.evaluate(formula.right, interpretation)
@@ -100,7 +108,7 @@ class LogicalEvaluator:
 
             if all_true:
                 return True
-
+        # finished the loop without all_true=True so there's no interpretation thats make our set true 
         return False
 
 

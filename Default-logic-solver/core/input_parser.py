@@ -1,5 +1,5 @@
 
-from formula_representation import (
+from .formula_representation import (
     Variable, Constant, Atom,
     Not, And, Or, Implies, Iff
 )
@@ -203,17 +203,3 @@ def parse_formula(text):
     return parser.parse()
 
 
-#Tests 
-formula = parse_formula("~(P & Q)")
-print(formula)
-print("hello")
-
-
-print(parse_formula("P"))
-print(parse_formula("~P"))
-print(parse_formula("P & Q"))
-print(parse_formula("P | Q"))
-print(parse_formula("P -> Q"))
-print(parse_formula("P <-> Q"))
-print(parse_formula("Parent(x, karim)"))
-print(parse_formula("~P & Q | R -> S"))
