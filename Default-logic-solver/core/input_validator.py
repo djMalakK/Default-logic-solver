@@ -1,5 +1,5 @@
-from input_parser import parse_formula
-from logical_evaluator import LogicalEvaluator
+from .input_parser import parse_formula
+from .logical_evaluator import LogicalEvaluator
 
 
 
