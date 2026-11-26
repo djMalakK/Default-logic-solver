@@ -83,7 +83,7 @@ class ExtensionCalculator:
                 # A new conclusion has been added
                 changed = True
 
-        return extension
+      return extension
 
     def generate_combinations(self, defaults):
      all_combinations = []
@@ -95,6 +95,52 @@ class ExtensionCalculator:
             all_combinations.append(combination)
 
      return all_combinations
+
+    
+    def compute_gamma(self, theory, candidate):
+
+     current = theory.world.copy()
+
+     changed = True
+
+     while changed:
+        changed = False
+
+        for default in theory.defaults:
+
+            if self.is_prerequisite_satisfied(default, current):
+
+                if self.are_justifications_consistent(default, candidate):
+
+                    if default.conclusion not in current:
+                        current.append(default.conclusion)
+                        changed = True
+
+     return current
+
+    
+    def are_equivalent(self, first, second):
+
+     evaluator = LogicalEvaluator()
+
+     for formula in first:
+        formulas = second.copy()
+
+        formulas.append(Not(formula))
+         #if it is consistent means second doesnt have the same formula 
+        if evaluator.is_consistent(formulas):
+            return False
+
+     for formula in second:
+        formulas = first.copy()
+        formulas.append(Not(formula))
+
+        if evaluator.is_consistent(formulas):
+            return False
+
+     return True
+
+
 
     def build_candidate(self, theory, combination):
      candidate = theory.world.copy()
@@ -120,24 +166,23 @@ class ExtensionCalculator:
        # if all selected defaults match the applicable defaul the candidate is valid
      return True
 
+    
     def calculate_all_extensions(self, theory):
-
-    # store all valid extensions found
+     
      extensions = []
-
-     # Generate all possible combinations of defaults
+ 
      all_combinations = self.generate_combinations(theory.defaults)
 
-     #test each combination
      for combination in all_combinations:
 
         # build a candidate using the selected defaults
         candidate = self.build_candidate(theory, combination)
 
-        # check if the candidate is valid
-        if self.is_valid_candidate(theory, candidate, combination):
+        # calculate Gamma of the candidate
+        gamma = self.compute_gamma(theory, candidate)
 
-            # Add the valid candidate to the list of extensions
+        # check if candidate and gamma are equivalent
+        if self.are_equivalent(candidate, gamma):
             extensions.append(candidate)
 
     #return all valid extensions
