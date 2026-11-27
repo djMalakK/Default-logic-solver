@@ -1,0 +1,15 @@
+{
+    "world": [
+        "A",
+        "B"
+    ],
+    "defaults": [
+        {
+            "prerequisite": "A",
+            "justifications": [
+                "bird(x)"
+            ],
+            "conclusion": "bird(x)"
+        }
+    ]
+}

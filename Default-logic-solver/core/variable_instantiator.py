@@ -17,7 +17,7 @@ class VariableInstantiator:
                 if isinstance(argument, Variable):
 
                     if argument.name == variable:
-                        #we replace the variable by the indivise p(x) => p(lina)
+                        # we replace the variable by the indivise p(x) => p(lina)
                         arguments.append(Constant(individual))
                     else:
                         # we keep it as it is the argument p(x)
@@ -28,7 +28,6 @@ class VariableInstantiator:
             return Atom(formula.predicate, arguments)
 
         if isinstance(formula, Not):
-            #recursive call we treat it normally
             return Not(self.instantiate_formula(
                 formula.formula, variable, individual
             ))

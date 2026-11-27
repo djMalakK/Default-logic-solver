@@ -3,7 +3,7 @@ from .formula_representation import Atom, Constant, Variable
 
 
 
-#one default rule (D:d1)
+# one default rule 
 class Default:
 
     def __init__(self, prerequisite, justifications, conclusion):
@@ -24,7 +24,7 @@ class Default:
 
 
 
-#complete default theory (W, D)
+#(W, D)
 class DefaultTheory:
 
     def __init__(self, world, defaults):

@@ -127,7 +127,7 @@ class ExtensionCalculator:
         formulas = second.copy()
 
         formulas.append(Not(formula))
-         #if it is consistent means second doesnt have the same formula 
+         #  if it is consistent means second doesnt have the same formula 
         if evaluator.is_consistent(formulas):
             return False
 
@@ -167,23 +167,35 @@ class ExtensionCalculator:
      return True
 
     
+    
     def calculate_all_extensions(self, theory):
-     
+
      extensions = []
- 
+
+     evaluator = LogicalEvaluator()
+
+     if not evaluator.is_consistent(theory.world):
+        return extensions
+
      all_combinations = self.generate_combinations(theory.defaults)
 
      for combination in all_combinations:
 
-        # build a candidate using the selected defaults
-        candidate = self.build_candidate(theory, combination)
+        
+        candidate = self.build_candidate(theory, combination) 
+        if not evaluator.is_consistent(candidate):
+            continue
 
-        # calculate Gamma of the candidate
+        
         gamma = self.compute_gamma(theory, candidate)
 
-        # check if candidate and gamma are equivalent
+       
+        if not evaluator.is_consistent(gamma):
+            continue
+
+      
         if self.are_equivalent(candidate, gamma):
             extensions.append(candidate)
 
-    #return all valid extensions
      return extensions
+

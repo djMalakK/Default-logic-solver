@@ -37,8 +37,8 @@ class LogicalEvaluator:
 
 
 
-    #Evaluate a formula recursively using a given interpretation ex  { p:true q:false }
-    #each atom is evaluated using its truth value from the interpretation dictionary 
+    # Evaluate a formula recursively using a given interpretation ex  { p:true q:false }
+    # each atom is evaluated using its truth value from the interpretation dictionary 
     # For compound formula recursively evaluate their subformulas
     #  and combine their truth values according to the logical operator.
     def evaluate(self, formula, interpretation):
@@ -78,8 +78,8 @@ class LogicalEvaluator:
 
 
 
-    #check if a set of formulas is consistent
-    #we should find at least one interpretation true so we can say it is consistent
+    # check if a set of formulas is consistent
+    #  we should find at least one interpretation true so we can say it is consistent
     def is_consistent(self, formulas):
 
         atoms = []

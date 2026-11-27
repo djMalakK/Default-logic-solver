@@ -76,7 +76,7 @@ class Parser:
                             arguments.append(self.read_term())
                             self.skip_spaces()
 
-                #Check the closing parenthesis
+                # the closing parenthesis
                 if self.position >= len(self.text):
                     raise ValueError("Missing closing parenthesis")
 
@@ -87,7 +87,7 @@ class Parser:
 
         return Atom(predicate, arguments)
 
-    # Read negation or parentheses
+    # negation or parentheses
     def read_not(self):
         self.skip_spaces()
 
@@ -137,7 +137,7 @@ class Parser:
 
         return formula
 
-    #Read OR
+    
     def read_or(self):
         formula = self.read_and()
 
@@ -155,7 +155,7 @@ class Parser:
 
         return formula
 
-    # Read implication
+    #  ->
     def read_implies(self):
         formula = self.read_or()
 
@@ -170,7 +170,7 @@ class Parser:
 
         return formula
 
-    # equivalence
+    # equival
     def read_iff(self):
         formula = self.read_implies()
 
@@ -187,7 +187,7 @@ class Parser:
 
     # Start reading the complete formula
     def parse(self):
-        formula = self.read_iff() # cest pour la priorite 
+        formula = self.read_iff() # lower priority  we start from it 
 
         self.skip_spaces()
 
