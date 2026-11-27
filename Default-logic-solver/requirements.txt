@@ -1,0 +1,3 @@
+# Aucune dépendance externe : le projet utilise uniquement la bibliothèque standard de Python 3.
+# tkinter est inclus avec l'installation de Python.
+# to run the code just tap the command : python main.py 
