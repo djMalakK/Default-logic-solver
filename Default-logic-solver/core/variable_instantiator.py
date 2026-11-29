@@ -53,3 +53,8 @@ class VariableInstantiator:
             return Iff(left, right)
 
         return formula
+
+
+
+
+    

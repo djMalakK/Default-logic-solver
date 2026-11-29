@@ -1,85 +1,13 @@
-from itertools import product
+
 from core.input_parser import parse_formula
 from core.default_theory import Default, DefaultTheory
-from core.formula_representation import Atom, Not, Variable
-from core.variable_instantiator import VariableInstantiator
 from core.logical_evaluator import LogicalEvaluator
 from core.extension_calculator import ExtensionCalculator
 from core.consequence_checker import ConsequenceChecker
+from core.grounding import ground_theory
 
 TRUE_FORMULA = "Top | ~Top"
 
-def _collect_terms(formula, constants, variables):
-    if isinstance(formula, Atom):
-        for argument in formula.arguments:
-            if isinstance(argument, Variable):
-                variables.add(argument.name)
-            else:
-                constants.add(argument.name)
-    elif isinstance(formula, Not):
-        _collect_terms(formula.formula, constants, variables)
-    else:
-        _collect_terms(formula.left, constants, variables)
-        _collect_terms(formula.right, constants, variables)
-
-
-def _substitute(formula, mapping):
-    instantiator = VariableInstantiator()
-    for variable, constant in mapping.items():
-        formula = instantiator.instantiate_formula( formula, variable, constant)
-    return formula
-
-def ground_theory(world, defaults):
-    constants = set()
-    ignored = set()
-    for formula in world:
-        _collect_terms(formula, constants, ignored)
-    for default in defaults:
-        parts = [
-            default.prerequisite,
-            default.conclusion,
-            *default.justifications
-        ]
-        for formula in parts:
-            _collect_terms(formula, constants, ignored)
-    constants = sorted(constants)
-    def mappings(formulas):
-        used_constants = set()
-        variables = set()
-        for formula in formulas:
-            _collect_terms(formula, used_constants, variables)
-        variables = sorted(variables)
-
-        if not variables or not constants:
-            return [{}]
-        return [
-            dict(zip(variables, combo))
-            for combo in product(constants, repeat=len(variables))
-        ]
-
-    new_world = []
-    for formula in world:
-        for mapping in mappings([formula]):
-            new_world.append(_substitute(formula, mapping))
-    new_defaults = []
-    for default in defaults:
-        parts = [
-            default.prerequisite,
-            *default.justifications,
-            default.conclusion]
-        for mapping in mappings(parts):
-            new_defaults.append(
-                Default(
-                    _substitute(default.prerequisite, mapping),
-                    [
-                        _substitute(j, mapping)
-                        for j in default.justifications
-                    ],
-                    _substitute(default.conclusion, mapping)
-                )
-            )
-
-    return new_world, new_defaults
 
 def _parse_world(world_texts):
     world = []
