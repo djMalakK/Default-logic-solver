@@ -19,8 +19,9 @@ where:
 - **Extensions:** Consistent sets of formulas obtained by applying applicable defaults.
 
 The application allows users to construct a theory interactively and analyze its possible extensions.
-![Default Logic Solver Interface](docs/screenshot.png)
-![Default Logic Solver Interface](docs/screenshot2.png)
+![Default Logic Solver Interface](Default-logic-solver/docs/screenshot.png)
+![Default Logic Solver Interface](Default-logic-solver/docs/screenshot2.png)
+
 
 ## Features
 
