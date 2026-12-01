@@ -145,8 +145,7 @@ A default rule is represented by three components:
 - Justifications
 - Conclusion
 
-The theoretical notation is:
- <img width="2889" height="2268" alt="image" src="https://github.com/user-attachments/assets/a66491c0-80e2-4633-86da-c6aa3fd87d90" />
+The theoretical notation is:<img width="4032" height="2195" alt="image" src="https://github.com/user-attachments/assets/02c37393-8005-4c1c-ba0a-1f04cf2d99ac" />
 
 
 Example:
