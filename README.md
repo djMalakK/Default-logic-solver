@@ -146,9 +146,9 @@ A default rule is represented by three components:
 - Conclusion
 
 The theoretical notation is:
-alpha : beta
------------
-gamma
+α : β
+─────
+ γ
 Example:
 
 ```text
