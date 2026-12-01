@@ -146,7 +146,9 @@ A default rule is represented by three components:
 - Conclusion
 
 The general structure of a default rule is:
+
 Prerequisite : Justifications / Conclusion
+
 
 Example:
 
@@ -241,6 +243,6 @@ Possible improvements include:
 This project was developed collaboratively by:
 
 - **Djelili Malak Kaouter** — [GitHub Profile](https://github.com/djMalakK)
-- ** Delhoum Lina Fatmazhora ** — [GitHub Profile](https://github.com/linadelh)
+- **Delhoum Lina Fatmazhora** — [GitHub Profile](https://github.com/linadelh)
 
 GitHub Repository: [Default-logic-solver](https://github.com/djMalakK/Default-logic-solver)
