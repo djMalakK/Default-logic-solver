@@ -145,9 +145,9 @@ A default rule is represented by three components:
 - Justifications
 - Conclusion
 
-The theoretical notation is:
+The general structure of a default rule is:
+Prerequisite : Justifications / Conclusion
 
-**Prerequisite : Justifications / Conclusion**
 Example:
 
 ```text
