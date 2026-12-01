@@ -148,8 +148,7 @@ A default rule is represented by three components:
 The theoretical notation is:
 
 \[
-\frac{\text{Prerequisite : Justifications}}
-{\text{Conclusion}}
+\frac{\text{Prerequisite : Justifications}}{\text{Conclusion}}
 \]
 
 Example:
