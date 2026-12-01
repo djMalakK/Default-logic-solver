@@ -145,9 +145,9 @@ A default rule is represented by three components:
 - Justifications
 - Conclusion
 
-The theoretical notation is:<img width="4032" height="2195" alt="image" src="https://github.com/user-attachments/assets/02c37393-8005-4c1c-ba0a-1f04cf2d99ac" />
-
-
+The theoretical notation is:α : β
+-----
+ γ
 Example:
 
 ```text
